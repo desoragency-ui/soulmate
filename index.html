@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ary-Latn" dir="ltr">
+<html lang="ary-Latn" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hiba ❤️ Wach t9ebli tzwji biya?</title>
+  <title>Hiba ❤️</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,64 +13,64 @@
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
-      padding: 15px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffdde1);
-      font-family: "Segoe UI", sans-serif;
+      padding-block: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6ee;
+      font-family: sans-serif;
       text-align: center;
     }
 
     .card {
-      width: 100%;
-      max-width: 420px;
-      padding: 35px 22px;
-      border-radius: 30px;
+      width: 90%;
+      max-width: 400px;
+      padding: 30px 20px;
+      border-radius: 25px;
       background: white;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     }
 
-    .emoji {
-      font-size: 75px;
+    .gif {
+      font-size: 70px;
     }
 
     h1 {
       margin: 10px 0;
       color: #ff2e63;
-      font-size: 29px;
-      line-height: 1.3;
+      font-size: 28px;
     }
 
     p {
       color: #555;
       font-size: 18px;
-      line-height: 1.5;
     }
 
     .btns {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-top: 28px;
+      gap: 15px;
+      min-height: 140px;
+      margin-top: 25px;
     }
 
     button {
-      padding: 15px 30px;
+      padding: 14px 28px;
       border: none;
       border-radius: 50px;
-      font: bold 19px/1.3 "Segoe UI", sans-serif;
+      font-size: 19px;
+      font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
 
-    #yes {
+    #yes, #no.converted {
       background: #ff2e63;
       color: white;
     }
 
     #no {
-      background: #f0f0f0;
+      background: #eee;
       color: #333;
     }
 
@@ -80,43 +80,108 @@
       font-size: 14px;
     }
 
-    #result:empty {
-      margin: 0;
+    .footer {
+      font-size: 13px;
     }
 
-    .footer {
-      margin: 10px 0 0;
-      color: #666;
-      font-size: 13px;
+    .heart {
+      position: fixed;
+      top: -2rem;
+      font-size: 25px;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      #no {
+        transition: background-color 0.3s, color 0.3s;
+      }
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="emoji" aria-hidden="true">🥺❤️</div>
-    <h1>Hiba, 3ndi lik wahd soual...</h1>
-    <p>Wach t9ebli tzwji biya? 💍<br>3afak jawbi b sara7a 😏</p>
-    <div class="btns" lang="en">
-      <button id="yes" type="button">YES! 😍</button>
-      <button id="no" type="button">NO 🙄</button>
-    </div>
-    <p id="counter">Vote dyal Hiba: YES 0% - NO 0%</p>
-    <p id="result" role="status"></p>
-    <p class="footer">- Men Abed li kaybghik bzzaf ❤️ -</p>
+    <section id="main">
+      <div class="gif" id="emoji" aria-hidden="true">🥺❤️</div>
+      <h1 id="question" dir="auto">Hiba, 3ndi lik wahd soual...</h1>
+      <p dir="auto">Wach t9ebli tzwji biya? 💍</p>
+      <div class="btns">
+        <button id="yes" type="button" lang="en" dir="ltr">YES! 😍</button>
+        <button id="no" type="button" dir="auto">NO 🙄</button>
+      </div>
+      <p id="counter" role="status" dir="auto">Vote: YES 0% - NO 0%</p>
+      <p class="footer" dir="auto">- Men Abed ❤️ -</p>
+    </section>
+
+    <section id="result" hidden>
+      <div class="gif" aria-hidden="true">💍😭❤️</div>
+      <h1 id="result-heading" dir="auto" tabindex="-1">Yeeeeey! 9eblat!!</h1>
+      <p dir="auto">Hiba 9alet YES! 🎉<br><br>Vote dyalha: <b>YES 100%</b><br>NO: 0% - 7it NO twella YES hhh</p>
+      <p dir="auto">Abed w Hiba forever ❤️</p>
+    </section>
   </main>
   <script>
-    const counter = document.querySelector("#counter");
-    const result = document.querySelector("#result");
+    let clicks = 0;
+    const noButton = document.getElementById("no");
+    const emoji = document.getElementById("emoji");
+    const question = document.getElementById("question");
+    const counter = document.getElementById("counter");
 
-    document.querySelector("#yes").addEventListener("click", () => {
-      counter.textContent = "Vote dyal Hiba: YES 100% - NO 0%";
-      result.textContent = "Far7tini bzzaf, Hiba! 💍❤️";
-    });
+    function changeNo() {
+      clicks++;
 
-    document.querySelector("#no").addEventListener("click", () => {
-      counter.textContent = "Vote dyal Hiba: YES 0% - NO 100%";
-      result.textContent = "Kan7tarem jawab dyalk, Hiba ❤️";
-    });
+      if (clicks === 1) {
+        noButton.textContent = "Are you sure? 🤔";
+        question.textContent = "Hiba, mt2akda??";
+        emoji.textContent = "😳";
+        counter.textContent = "Vote: YES 50% - NO 50%";
+      } else if (clicks === 2) {
+        noButton.textContent = "Wakha 3awdi fekri 😏";
+        question.textContent = "Fekri 3awtani...";
+        emoji.textContent = "🥺";
+        counter.textContent = "Vote: YES 80% - NO 20%";
+      } else if (clicks === 3) {
+        noButton.textContent = "Safi 9ebli 😭";
+        question.textContent = "3afak 9ebli ❤️";
+        emoji.textContent = "😭";
+        counter.textContent = "Vote: YES 99% - NO 1%";
+      } else {
+        // Hna NO kaytwel YES!
+        noButton.classList.add("converted");
+        noButton.textContent = "YES! 😍";
+        noButton.onclick = sayYes;
+        question.textContent = "Chfti? Makaynch NO! 😂❤️";
+        emoji.textContent = "😂❤️";
+        counter.textContent = "Vote: YES 100% - NO 0%";
+      }
+    }
+
+    function sayYes() {
+      document.getElementById("main").hidden = true;
+      document.getElementById("result").hidden = false;
+      document.getElementById("result-heading").focus();
+
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      for (let i = 0; i < 60; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = "❤️";
+        heart.style.left = `calc((100% - 30px) * ${Math.random()})`;
+        document.body.appendChild(heart);
+
+        const animation = heart.animate(
+          [{ transform: "translateY(0)" }, { transform: "translateY(calc(100vh + 2rem))" }],
+          { duration: 2000 + Math.random() * 2000 }
+        );
+        animation.addEventListener("finish", () => heart.remove(), { once: true });
+      }
+    }
+
+    document.getElementById("yes").onclick = sayYes;
+    noButton.onclick = changeNo;
   </script>
 </body>
 </html>
