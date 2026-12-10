@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ary-Latn" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiba ❤️ Wach t9ebli tzwji biya?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffdde1);
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 35px 22px;
+      border-radius: 30px;
+      background: white;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .emoji {
+      font-size: 75px;
+    }
+
+    h1 {
+      margin: 10px 0;
+      color: #ff2e63;
+      font-size: 29px;
+      line-height: 1.3;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    button {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font: bold 19px/1.3 "Segoe UI", sans-serif;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    #yes {
+      background: #ff2e63;
+      color: white;
+    }
+
+    #no {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    #counter {
+      margin-top: 15px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    #result:empty {
+      margin: 0;
+    }
+
+    .footer {
+      margin: 10px 0 0;
+      color: #666;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="emoji" aria-hidden="true">🥺❤️</div>
+    <h1>Hiba, 3ndi lik wahd soual...</h1>
+    <p>Wach t9ebli tzwji biya? 💍<br>3afak jawbi b sara7a 😏</p>
+    <div class="btns" lang="en">
+      <button id="yes" type="button">YES! 😍</button>
+      <button id="no" type="button">NO 🙄</button>
+    </div>
+    <p id="counter">Vote dyal Hiba: YES 0% - NO 0%</p>
+    <p id="result" role="status"></p>
+    <p class="footer">- Men Abed li kaybghik bzzaf ❤️ -</p>
+  </main>
+  <script>
+    const counter = document.querySelector("#counter");
+    const result = document.querySelector("#result");
+
+    document.querySelector("#yes").addEventListener("click", () => {
+      counter.textContent = "Vote dyal Hiba: YES 100% - NO 0%";
+      result.textContent = "Far7tini bzzaf, Hiba! 💍❤️";
+    });
+
+    document.querySelector("#no").addEventListener("click", () => {
+      counter.textContent = "Vote dyal Hiba: YES 0% - NO 100%";
+      result.textContent = "Kan7tarem jawab dyalk, Hiba ❤️";
+    });
+  </script>
+</body>
+</html>
