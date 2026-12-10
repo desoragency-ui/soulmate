@@ -1,187 +1,377 @@
 <!DOCTYPE html>
-<html lang="ary-Latn" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hiba ❤️</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سؤال مهم بزاف... 💍❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
       min-height: 100svh;
-      padding-block: 15px;
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #ffe6ee;
-      font-family: sans-serif;
-      text-align: center;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #ffb199 100%);
+      padding: 20px;
+      position: relative;
+    }
+
+    .bg-hearts, .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .confetti {
+      z-index: 999;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(255, 255, 255, 0.35);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
     }
 
     .card {
-      width: 90%;
-      max-width: 400px;
-      padding: 30px 20px;
-      border-radius: 25px;
-      background: white;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 30px;
+      padding: 36px 24px;
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(214, 40, 88, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.7);
     }
 
-    .gif {
-      font-size: 70px;
-    }
-
-    h1 {
-      margin: 10px 0;
-      color: #ff2e63;
-      font-size: 28px;
-    }
-
-    p {
-      color: #555;
-      font-size: 18px;
-    }
-
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      min-height: 140px;
-      margin-top: 25px;
-    }
-
-    button {
-      padding: 14px 28px;
-      border: none;
-      border-radius: 50px;
-      font-size: 19px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    #yes, #no.converted {
-      background: #ff2e63;
-      color: white;
-    }
-
-    #no {
-      background: #eee;
-      color: #333;
-    }
-
-    #counter {
-      margin-top: 15px;
-      color: #666;
-      font-size: 14px;
-    }
-
-    .footer {
-      font-size: 13px;
-    }
-
-    .heart {
-      position: fixed;
-      top: -2rem;
-      font-size: 25px;
+    /* Keep the blur separate so the moving button stays fixed to the viewport. */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       pointer-events: none;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      #no {
-        transition: background-color 0.3s, color 0.3s;
+    .emoji-hero {
+      font-size: 76px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: pulseHeartbeat 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseHeartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.12); }
+      50% { transform: scale(0.98); }
+      75% { transform: scale(1.15); }
+    }
+
+    h1 {
+      color: #c9184a;
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      color: #6c5860;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 28px;
+      min-height: 28px;
+    }
+
+    .buttons-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 145px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      border-radius: 50px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      user-select: none;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff0a54, #ff477e);
+      color: #fff;
+      font-size: 1.3rem;
+      padding: 15px clamp(18px, 10vw, 44px);
+      box-shadow: 0 10px 25px rgba(255, 10, 84, 0.4);
+      z-index: 20;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 30px rgba(255, 10, 84, 0.55);
+    }
+
+    #noBtn {
+      background: #f1f3f5;
+      color: #495057;
+      font-size: 1.05rem;
+      padding: 12px 32px;
+      border: 2px solid #dee2e6;
+      z-index: 30;
+    }
+
+    #noBtn.is-yes {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #ff0a54, #ff477e);
+      color: #fff;
+      border: none;
+      box-shadow: 0 10px 25px rgba(255, 10, 84, 0.4);
+    }
+
+    .celebration {
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .celebration h2 {
+      color: #ff0a54;
+      font-size: 1.9rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .celebration p {
+      color: #4a3b42;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .love-badge {
+      display: inline-block;
+      background: #fff0f3;
+      color: #c9184a;
+      border: 2px dashed #ff758f;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      pointer-events: none;
+      animation: fallConfetti linear forwards;
+    }
+
+    @keyframes fallConfetti {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-hearts, .confetti {
+        display: none;
+      }
+
+      .emoji-hero, .celebration {
+        animation: none;
+      }
+
+      button {
+        transition: none;
       }
     }
   </style>
 </head>
 <body>
+
+  <div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
   <main class="card">
-    <section id="main">
-      <div class="gif" id="emoji" aria-hidden="true">🥺❤️</div>
-      <h1 id="question" dir="auto">Hiba, 3ndi lik wahd soual...</h1>
-      <p dir="auto">Wach t9ebli tzwji biya? 💍</p>
-      <div class="btns">
-        <button id="yes" type="button" lang="en" dir="ltr">YES! 😍</button>
-        <button id="no" type="button" dir="auto">NO 🙄</button>
+    <div id="questionSection">
+      <div class="emoji-hero" id="heroEmoji" aria-hidden="true">💍❤️</div>
+      <h1>واش تقبلي تزوجي بيا؟</h1>
+      <p class="subtitle" id="subText" role="status">فكري مزيان قبل ما تختاري... 😉</p>
+
+      <div class="buttons-wrapper">
+        <button id="yesBtn" type="button">نعم (Yes) ❤️</button>
+        <button id="noBtn" type="button">لا (No) 🙈</button>
       </div>
-      <p id="counter" role="status" dir="auto">Vote: YES 0% - NO 0%</p>
-      <p class="footer" dir="auto">- Men Abed ❤️ -</p>
-    </section>
+    </div>
 
-    <section id="result" hidden>
-      <div class="gif" aria-hidden="true">💍😭❤️</div>
-      <h1 id="result-heading" dir="auto" tabindex="-1">Yeeeeey! 9eblat!!</h1>
-      <p dir="auto">Hiba 9alet YES! 🎉<br><br>Vote dyalha: <b>YES 100%</b><br>NO: 0% - 7it NO twella YES hhh</p>
-      <p dir="auto">Abed w Hiba forever ❤️</p>
-    </section>
+    <div class="celebration" id="celebrationSection" hidden>
+      <div class="emoji-hero" aria-hidden="true">🥰💍🎉</div>
+      <h2 tabindex="-1">كنت عارف غتقولي أه! ❤️</h2>
+      <p>
+        أسعد واحد فـ الدنيا اليوم هو أنا! 🌹<br>
+        وعد مني نبقاو ديما مجموعين وفرحانين طول العمر ✨
+      </p>
+      <div class="love-badge">تمت الموافقة بنجاح 100% 💑</div>
+    </div>
   </main>
+
   <script>
-    let clicks = 0;
-    const noButton = document.getElementById("no");
-    const emoji = document.getElementById("emoji");
-    const question = document.getElementById("question");
-    const counter = document.getElementById("counter");
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const subText = document.getElementById('subText');
+    const heroEmoji = document.getElementById('heroEmoji');
+    const questionSection = document.getElementById('questionSection');
+    const celebrationSection = document.getElementById('celebrationSection');
+    const bgHearts = document.getElementById('bgHearts');
+    const confetti = document.getElementById('confetti');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function changeNo() {
-      clicks++;
+    const funnySteps = [
+      { btn: "متأكدة؟ 🤔", sub: "عاودي فكري شوية عافاك 🥺", emoji: "🥺👉👈" },
+      { btn: "لا مستحيل! 😂", sub: "هاد البوطونة ماخداماش اليوم 😜", emoji: "😜💘" },
+      { btn: "حاولي مرة أخرى 🏃‍♂️", sub: "شوفي البوطونة الحمراء شحال زوينة 👇", emoji: "🥰✨" },
+      { btn: "غير وركي على نعم ❤️", sub: "صافي بلا عناد، راكي كتبغيني 😌", emoji: "😍🌹" },
+      { btn: "نعم (Yes) ❤️", sub: "حتى هاد البوطونة ولات كتقول نعم! 😂💍", emoji: "💍💖" }
+    ];
 
-      if (clicks === 1) {
-        noButton.textContent = "Are you sure? 🤔";
-        question.textContent = "Hiba, mt2akda??";
-        emoji.textContent = "😳";
-        counter.textContent = "Vote: YES 50% - NO 50%";
-      } else if (clicks === 2) {
-        noButton.textContent = "Wakha 3awdi fekri 😏";
-        question.textContent = "Fekri 3awtani...";
-        emoji.textContent = "🥺";
-        counter.textContent = "Vote: YES 80% - NO 20%";
-      } else if (clicks === 3) {
-        noButton.textContent = "Safi 9ebli 😭";
-        question.textContent = "3afak 9ebli ❤️";
-        emoji.textContent = "😭";
-        counter.textContent = "Vote: YES 99% - NO 1%";
-      } else {
-        // Hna NO kaytwel YES!
-        noButton.classList.add("converted");
-        noButton.textContent = "YES! 😍";
-        noButton.onclick = sayYes;
-        question.textContent = "Chfti? Makaynch NO! 😂❤️";
-        emoji.textContent = "😂❤️";
-        counter.textContent = "Vote: YES 100% - NO 0%";
+    let attemptCount = 0;
+
+    function createBgHearts() {
+      const icons = ['❤️', '💖', '💕', '💍', '✨'];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement('span');
+        span.className = 'floating-heart';
+        span.textContent = icons[Math.floor(Math.random() * icons.length)];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (18 + Math.random() * 22) + 'px';
+        span.style.animationDuration = (6 + Math.random() * 7) + 's';
+        span.style.animationDelay = (Math.random() * 5) + 's';
+        bgHearts.appendChild(span);
       }
     }
+    createBgHearts();
 
-    function sayYes() {
-      document.getElementById("main").hidden = true;
-      document.getElementById("result").hidden = false;
-      document.getElementById("result-heading").focus();
-
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    function handleNoInteraction() {
+      if (attemptCount === funnySteps.length) {
+        triggerSuccess();
         return;
       }
 
-      for (let i = 0; i < 60; i++) {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.setAttribute("aria-hidden", "true");
-        heart.textContent = "❤️";
-        heart.style.left = `calc((100% - 30px) * ${Math.random()})`;
-        document.body.appendChild(heart);
+      const step = funnySteps[attemptCount++];
+      noBtn.textContent = step.btn;
+      subText.textContent = step.sub;
+      heroEmoji.textContent = step.emoji;
+      yesBtn.style.transform = `scale(${1 + attemptCount * 0.14})`;
 
-        const animation = heart.animate(
-          [{ transform: "translateY(0)" }, { transform: "translateY(calc(100vh + 2rem))" }],
-          { duration: 2000 + Math.random() * 2000 }
-        );
-        animation.addEventListener("finish", () => heart.remove(), { once: true });
+      if (attemptCount === funnySteps.length) {
+        noBtn.style.position = '';
+        noBtn.classList.add('is-yes');
+      } else {
+        moveNoButton();
       }
     }
 
-    document.getElementById("yes").onclick = sayYes;
-    noButton.onclick = changeNo;
+    function moveNoButton() {
+      if (reducedMotion.matches) {
+        noBtn.style.position = '';
+        return;
+      }
+
+      const margin = 15;
+      const viewport = document.documentElement;
+      noBtn.style.position = 'fixed';
+      const maxX = viewport.clientWidth - noBtn.offsetWidth - margin;
+      const maxY = viewport.clientHeight - noBtn.offsetHeight - margin;
+      const yesBounds = yesBtn.getBoundingClientRect();
+      const ranges = [
+        [margin, Math.min(maxY, yesBounds.top - noBtn.offsetHeight - margin)],
+        [Math.max(margin, yesBounds.bottom + margin), maxY]
+      ].filter(([start, end]) => start <= end);
+
+      if (maxX < margin || ranges.length === 0) {
+        noBtn.style.position = '';
+        return;
+      }
+
+      const [start, end] = ranges[Math.floor(Math.random() * ranges.length)];
+      noBtn.style.left = `${margin + Math.random() * (maxX - margin)}px`;
+      noBtn.style.top = `${start + Math.random() * (end - start)}px`;
+    }
+
+    noBtn.addEventListener('click', handleNoInteraction);
+    yesBtn.addEventListener('click', triggerSuccess);
+    window.addEventListener('resize', () => {
+      if (!questionSection.hidden && noBtn.style.position === 'fixed') {
+        moveNoButton();
+      }
+    });
+
+    function triggerSuccess() {
+      questionSection.hidden = true;
+      celebrationSection.hidden = false;
+      celebrationSection.querySelector('h2').focus();
+      if (!reducedMotion.matches) launchCelebration();
+    }
+
+    function launchCelebration() {
+      const emojis = ['❤️', '💖', '💍', '🎉', '🌹', '✨', '🥰'];
+      for (let i = 0; i < 70; i++) {
+        setTimeout(() => {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.fontSize = (20 + Math.random() * 24) + 'px';
+          piece.style.animationDuration = (2.2 + Math.random() * 2.5) + 's';
+          confetti.appendChild(piece);
+
+          setTimeout(() => piece.remove(), 5000);
+        }, i * 35);
+      }
+    }
   </script>
 </body>
 </html>
